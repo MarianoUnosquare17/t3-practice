@@ -1,53 +1,30 @@
 import Link from "next/link";
 
-import { LatestPost } from "~/app/_components/post";
-import { api, HydrateClient } from "~/trpc/server";
+const mockUrls = [
+  "https://0s0f9txsp9.ufs.sh/f/ihhYf0L8t2ENV3Gdd4ZpHt87w42ZFcLvDabAGeSJEomjYfVl",
+  "https://0s0f9txsp9.ufs.sh/f/ihhYf0L8t2ENbmDYQdl7O9aly3TeLnGvopS6It4urDhZHxs5",
+  "https://0s0f9txsp9.ufs.sh/f/ihhYf0L8t2ENbcGN8dl7O9aly3TeLnGvopS6It4urDhZHxs5",
+  "https://0s0f9txsp9.ufs.sh/f/ihhYf0L8t2ENocsPeMS5nDV3XdwJBsu467fAOmZIxvF8zPiS",
+  "https://0s0f9txsp9.ufs.sh/f/ihhYf0L8t2ENSDd8qHCm98TacROsDVJCY5viMwfNtxQZHBWu",
+];
 
-export default async function Home() {
-  const hello = await api.post.hello({ text: "from tRPC" });
+const mockImages = mockUrls.map((url, index) => ({
+  id: index + 1,
+  url,
+}));
 
-  void api.post.getLatest.prefetch();
-
+export default function Home() {
   return (
-    <HydrateClient>
-      <main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-[#2e026d] to-[#15162c] text-white">
-        <div className="container flex flex-col items-center justify-center gap-12 px-4 py-16">
-          <h1 className="text-5xl font-extrabold tracking-tight sm:text-[5rem]">
-            Create <span className="text-[hsl(280,100%,70%)]">T3</span> App
-          </h1>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-8">
-            <Link
-              className="flex max-w-xs flex-col gap-4 rounded-xl bg-white/10 p-4 hover:bg-white/20"
-              href="https://create.t3.gg/en/usage/first-steps"
-              target="_blank"
-            >
-              <h3 className="text-2xl font-bold">First Steps →</h3>
-              <div className="text-lg">
-                Just the basics - Everything you need to know to set up your
-                database and authentication.
-              </div>
-            </Link>
-            <Link
-              className="flex max-w-xs flex-col gap-4 rounded-xl bg-white/10 p-4 hover:bg-white/20"
-              href="https://create.t3.gg/en/introduction"
-              target="_blank"
-            >
-              <h3 className="text-2xl font-bold">Documentation →</h3>
-              <div className="text-lg">
-                Learn more about Create T3 App, the libraries it uses, and how
-                to deploy it.
-              </div>
-            </Link>
-          </div>
-          <div className="flex flex-col items-center gap-2">
-            <p className="text-2xl text-white">
-              {hello ? hello.greeting : "Loading tRPC query..."}
-            </p>
-          </div>
-
-          <LatestPost />
-        </div>
-      </main>
-    </HydrateClient>
+    <main>
+      <div className="flex flex-wrap gap-4">
+        {[...mockImages, ...mockImages, ...mockImages].map((image) => {
+          return (
+            <div key={image.id} className="w-48">
+              <img src={image.url} alt="image"></img>
+            </div>
+          );
+        })}
+      </div>
+    </main>
   );
 }
